@@ -140,6 +140,15 @@ h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;marg
 .R+.R,.W+.W{border-top:4px dashed currentColor}
 @media(prefers-reduced-motion:reduce){.big span{opacity:1}.rv,.rl{filter:none;clip-path:none}}
 /* vlcc */
+html{scroll-padding-top:68px}
+#bar{z-index:95}
+#nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(10px + env(safe-area-inset-top,0px)) 5vw 10px;background:var(--w);color:var(--r);border-bottom:4px solid var(--r)}
+#nav .logo{font-size:clamp(1rem,2.6vw,1.5rem);text-transform:uppercase;color:inherit;text-decoration:none;letter-spacing:1px}
+#nav .links{display:flex;gap:6px}
+#nav .links a{font-weight:600;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;color:inherit;text-decoration:none;padding:8px 16px;border-radius:30px;transition:.3s}
+#nav .links a:hover,#nav .links a.on{background:var(--r);color:var(--w)}
+#menu{display:none}
+@media(max-width:700px){#menu{display:block;background:var(--r);color:var(--w);border:0;border-radius:30px;padding:8px 18px;font:600 .8rem Poppins,Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}#nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--w);padding:10px 5vw 16px;border-bottom:4px solid var(--r)}#nav.open .links{display:flex}#nav .links a{padding:12px 16px}}
 .col.iv{width:min(94vw,900px);gap:6px;justify-content:center}
 .col.iv img:nth-child(n){order:0;width:calc(50% - 3px);aspect-ratio:73/100;border-radius:14px;border-width:3px}
 @media(min-width:990px) and (max-width:1499px){.work2 .vl:last-child{grid-column:1/-1;width:calc(50% - 15px);justify-self:center}}
@@ -232,12 +241,13 @@ h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;marg
 </style>
 </head>
 <body>
+<nav id="nav"><a class="logo" href="#home">Vrudhi Bohra</a><button id="menu" aria-label="Menu">Menu</button><div class="links t"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
 <div id="bar"></div><div id="cur"></div>
 
-<section class="R cover">
+<section class="R cover" id="home">
   <div class="shape s1"></div><div class="shape s2"></div>
   <svg class="badge" viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#c">GRAPHIC DESIGNER ✦ FRESHER ✦ </textPath></text><circle cx="60" cy="60" r="14" fill="#fff"/></svg>
-  <div class="top t"><span><i class="dot"></i>Portfolio 2026</span><span>Vrudhi Bohra</span></div>
+  <div class="top t"><span><i class="dot"></i>Portfolio 2026</span><span>Graphic Designer</span></div>
   <div class="big" id="hero">
     <div data-s="I DESIGN"></div>
     <div class="out" data-s="BRANDS"></div>
@@ -250,7 +260,7 @@ h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;marg
   </div>
 </section>
 
-<section class="W about">
+<section class="W about" id="about">
   <div class="chip t rv"><b>01 — About me</b></div>
   <div class="two">
     <div class="mono"><svg class="ring" viewBox="0 0 200 200"><defs><path id="mp" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs><text><textPath href="#mp" textLength="530" lengthAdjust="spacing">VRUDHI BOHRA ✦ GRAPHIC DESIGNER ✦ BRANDING ✦ </textPath></text></svg><div class="core"><span>V</span><span class="out2">B</span></div></div>
@@ -278,7 +288,7 @@ h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;marg
   </div>
 </section>
 
-<section class="W">
+<section class="W" id="services">
   <div class="chip t rv"><b>03 — Services</b></div>
   <h2 class="rl">What <span class="out">I do</span></h2>
   <div class="svc rv"><span>Logo Design</span><em>✦</em></div>
@@ -308,7 +318,7 @@ h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;marg
   </div>
 </section>
 
-<section class="R">
+<section class="R" id="skills">
   <div class="chip t rv"><b>05 — Skills</b></div>
   <div class="two">
     <div class="rv">
@@ -330,7 +340,7 @@ h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;marg
   </div>
 </section>
 
-<section class="W">
+<section class="W" id="work">
   <div class="chip t rv"><b>06 — Selected work</b></div>
   <h2 class="rl">My <span class="out">work</span></h2>
   <div class="work2">
@@ -342,7 +352,7 @@ h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.9;text-transform:uppercase;marg
   </div>
 </section>
 
-<section class="R ct">
+<section class="R ct" id="contact">
   <div class="chip t rv"><b>Let’s talk</b></div>
   <h2 class="rv">Let’s make<br><span class="out">something</span><br>bold</h2>
   <div class="rv" style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center"><a class="btn t" href="mailto:bvrudhi@gmail.com">Email me ↗</a><a class="btn t" href="tel:+919751555139">Call me ↗</a></div>
@@ -405,6 +415,11 @@ const rot=document.getElementById('rot'),ws=[...rot.querySelectorAll('.w')];let 
 setInterval(()=>{ws.forEach(w=>w.classList.remove('out'));const p=ws[rk];p.classList.remove('on');p.classList.add('out');rk=(rk+1)%ws.length;ws[rk].classList.add('on');rot.dataset.w=ws[rk].classList[1]},2800);
 document.getElementById('cv5b').src=document.querySelectorAll('#ov5 .col img')[1].src;
 addEventListener('keydown',e=>{if(e.key==='Escape')cc()});
+const nav=document.getElementById('nav'),nl=[...nav.querySelectorAll('.links a')];
+document.getElementById('menu').onclick=()=>nav.classList.toggle('open');
+nl.forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['home','about','services','skills','work','contact'].forEach(i=>so.observe(document.getElementById(i)));
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>{bar.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
 if(matchMedia('(hover:hover)').matches){const c=document.getElementById('cur');c.style.display='block';
